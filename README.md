@@ -62,6 +62,7 @@ app/                     Remotion project
   src/videos/demo/       working demo scene (copy it for each new video)
   scripts/               stills, render, events
 pipeline/                voice, captions, audio mix
+claude-animated-shorts/  the complete upstream skill (SKILL.md, templates, style bible, references)
 projects/<topic>/        SCRIPT.md, voice, captions, audio
   assets/                YOUR images and logos (never committed)
 ```
@@ -85,4 +86,4 @@ topic + source ─▶ SCRIPT.md ─▶ voice + word timings ─▶ captions (.sr
 
 ## 🙏 Credits & license
 
-The 3D renderer and audio helpers come from [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) by Mr omi (MIT). See [`NOTICE.md`](NOTICE.md). Released under the [MIT License](LICENSE). Use your own stories, characters and voice: this repo ships the engine, not content.
+The complete upstream skill is bundled in [`claude-animated-shorts/`](claude-animated-shorts/) (from [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) by Mr omi, MIT). See [`NOTICE.md`](NOTICE.md). Released under the [MIT License](LICENSE). Use your own stories, characters and voice: this repo ships the engine, not content.
