@@ -1,12 +1,88 @@
-# Animated Shorts Starter
+<div align="center">
 
-A brand-neutral starter for 55-70 s vertical animated explainer shorts (3D cartoon world, burned-in captions, synthesized music, free voice) built on Remotion + three.js. **Claude Code drives it**: open this folder in Claude Code and say "start", and it interviews you for your brand details and asks for your assets (see `CLAUDE.md`).
+# 🎬 Animated Shorts Starter
 
-- `brand.config.json`: your name/watermark, palette, voice, caption style (filled in by Claude)
-- `projects/<topic>/`: script, voice, captions, audio, and `assets/` (git-ignored)
-- `app/`: Remotion project; `app/src/videos/demo/` is a working demo scene
-- `pipeline/`: voice (edge-tts), captions (.srt + word timings), audio mix
+**Turn an idea, an article or a product update into a 60-second animated short, with Claude doing the heavy lifting.**
 
-Quick start: `cd app && npm install`, `pip install -r requirements.txt`, then `node scripts/stills.mjs Demo out/d_ 100,700 0.5`.
+3D cartoon world · flat characters · burned-in captions · synthesized music · free AI voice · all rendered on your own PC
 
-Credits: renderer and templates from [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) (MIT), see `NOTICE.md`.
+![Remotion](https://img.shields.io/badge/Remotion-4-0b84f3) ![three.js](https://img.shields.io/badge/three.js-0.187-black) ![Claude Code](https://img.shields.io/badge/built%20for-Claude%20Code-d97757) ![License](https://img.shields.io/badge/license-MIT-green)
+
+<img src="docs/preview.jpg" alt="Frames from the demo scene" width="100%">
+
+<sub>Frames from the included demo scene.</sub>
+
+</div>
+
+---
+
+## ✨ What you get
+
+| | |
+|---|---|
+| 🧠 **Claude-guided setup** | Open the folder in Claude Code and say *"start"*. Claude interviews you (brand, colors, voice, platforms) and tells you which assets to drop where. |
+| 🎙️ **Free voice + captions** | [edge-tts](https://github.com/rany2/edge-tts) voice-over with word-level timing → karaoke-style burned-in captions and an `.srt` file. |
+| 🎵 **Generated audio** | Music bed, whooshes and pops are synthesized in Python: no samples, no licensing worries. |
+| 🎥 **Cinematic 3D look** | Ink outlines, depth-of-field, bloom, gliding cameras, via three.js inside [Remotion](https://www.remotion.dev/). |
+| 🔒 **Your brand stays yours** | Everything personal lives in `brand.config.json` and `projects/<topic>/assets/` (git-ignored). The engine is brand-neutral. |
+| ✅ **Built-in QA habits** | Stills before renders, loudness target (-14 LUFS), frozen/black-frame checks, accessibility captions on by default. |
+
+## 🚀 Quick start
+
+```bash
+git clone https://github.com/cersosimo7/animated-shorts-starter
+cd animated-shorts-starter
+cd app && npm install && cd ..
+pip install -r requirements.txt
+
+# check that everything works: render two frames of the demo scene
+cd app && node scripts/stills.mjs Demo out/demo_ 150,520 0.5
+```
+
+You need **Node 20+, Python 3.10+, ffmpeg and Google Chrome**. If Chrome isn't found, set `CHROME_PATH`. Set `REMOTION_TMP` to a folder on a roomy drive, because Remotion bundles are big.
+
+## 🤖 Make your first video (let Claude drive)
+
+1. Open the folder in [Claude Code](https://claude.com/claude-code).
+2. Say **"start"**. Claude reads [`CLAUDE.md`](CLAUDE.md) and runs the onboarding:
+   - 🏷️ brand or channel name and an optional faint watermark
+   - 🎨 your palette (or it picks one from your logo or site)
+   - 🗣️ voice, language and speed
+   - 📱 platforms and length
+   - 🖼️ the assets you'll provide (logos, screenshots, article text), and exactly where to put them
+3. Give it a topic. It drafts a script, **waits for your OK**, then voices, captions, builds the scenes, checks stills, renders, mixes audio and writes the post copy.
+4. You review the video and post it yourself. Claude never posts for you.
+
+## 🗂️ How it's organized
+
+```
+brand.config.json        your name, watermark, palette, voice, caption style
+CLAUDE.md                the playbook Claude follows (onboarding + per-video loop)
+app/                     Remotion project
+  src/videos/demo/       working demo scene (copy it for each new video)
+  scripts/               stills, render, events
+pipeline/                voice, captions, audio mix
+projects/<topic>/        SCRIPT.md, voice, captions, audio
+  assets/                YOUR images and logos (never committed)
+```
+
+## 🎞️ The pipeline at a glance
+
+```
+topic + source ─▶ SCRIPT.md ─▶ voice + word timings ─▶ captions (.srt + burned-in)
+                                      │
+   story.ts (shots, cameras, who does what) ─▶ stills check ─▶ full render
+                                      │
+                       synthesized audio mix ─▶ ffmpeg mux ─▶ video.mp4 + post copy
+```
+
+## 💡 Tips
+
+- Match the setting to the topic: tech and business stories work best in a modern office with screens, not a medieval town.
+- Give your characters verbs: walking, carrying, pointing, tapping, cheering. Static people make boring shorts.
+- Screenshots and diagrams land best on in-world screens, not popped over the scene.
+- Keep captions inside the safe area so platform buttons don't cover them (default: 330 px from the bottom).
+
+## 🙏 Credits & license
+
+The 3D renderer and audio helpers come from [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) by Mr omi (MIT). See [`NOTICE.md`](NOTICE.md). Released under the [MIT License](LICENSE). Use your own stories, characters and voice: this repo ships the engine, not content.
