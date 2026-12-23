@@ -1,0 +1,6 @@
+# <Working title>
+Voice-over, one numbered line per beat. `pipeline/make_voice.py` reads ONLY lines that start with "1. ", "2. " ...
+Keep it 55-70 s (about 150-190 words). Hook in the first line, a question or CTA in the last.
+
+1. First line: the hook.
+2. ...

@@ -1,0 +1,25 @@
+{
+  "_comment": "Filled in by Claude during onboarding (see CLAUDE.md). Empty watermark = no watermark.",
+  "name": "",
+  "watermark": {
+    "text": "",
+    "opacity": 0.15
+  },
+  "captions": {
+    "enabled": true,
+    "bottomPx": 330,
+    "highlightColor": "#ffd23f",
+    "strokeColor": "#241726"
+  },
+  "palette": {
+    "primary": "#1b6ef3",
+    "accent": "#ff9d00",
+    "ink": "#241726"
+  },
+  "voice": {
+    "name": "en-US-AndrewNeural",
+    "rate": "+0%"
+  },
+  "assetsDir": "projects/<project>/assets",
+  "onboarded": false
+}

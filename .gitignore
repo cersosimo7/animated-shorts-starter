@@ -1,0 +1,11 @@
+node_modules/
+remotion-tmp/
+out/
+*.mp4
+*.wav
+*.mp3
+projects/*/assets/
+projects/*/voice/
+projects/*/audio/
+!projects/_template/
+.env
