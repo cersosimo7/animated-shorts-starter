@@ -4,6 +4,10 @@ You are helping a human make 55-70 s vertical (1080x1920) animated explainer sho
 burned-in captions, synthesized music, edge-tts voice. This repo is brand-neutral. **Everything personal lives in
 `brand.config.json`, `projects/<topic>/` and `projects/<topic>/assets/`, never in the engine code.**
 
+## 0. The upstream skill (read first)
+The complete upstream skill lives in `claude-animated-shorts/` (`SKILL.md` = full pipeline and rules, `references/STYLE_BIBLE.md` and `references/reports/` = measured look/motion data, `references/frames|sheets/` = style study only, never publish them).
+Follow its SKILL.md for look and craft. Where this file differs, THIS file wins: captions are mandatory here (upstream says none), and everything brand-specific comes from `brand.config.json`.
+
 ## 1. First run: onboarding (when `brand.config.json` has `"onboarded": false`)
 Do not render anything yet. Greet the user and ask, one short group of questions at a time:
 1. **Brand / channel name** (or "personal"). Ask whether to show a faint watermark and what text; empty = none.
