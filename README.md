@@ -10,7 +10,9 @@
 
 <img src="docs/preview.jpg" alt="Frames from the demo scene" width="100%">
 
-<sub>Frames from the included demo scene.</sub>
+<img src="docs/office-preview.jpg" alt="Frames from the Office template" width="100%">
+
+<sub>The <b>Office</b> template (any topic, your brand colors) and the original bridge demo above it.</sub>
 
 </div>
 
@@ -36,7 +38,7 @@ cd app && npm install && cd ..
 pip install -r requirements.txt
 
 # check that everything works: render two frames of the demo scene
-cd app && node scripts/stills.mjs Demo out/demo_ 150,520 0.5
+cd app && node scripts/stills.mjs Office out/office_ 150,560 0.5
 ```
 
 You need **Node 20+, Python 3.10+, ffmpeg and Google Chrome**. If Chrome isn't found, set `CHROME_PATH`. Set `REMOTION_TMP` to a folder on a roomy drive, because Remotion bundles are big.
@@ -59,7 +61,8 @@ You need **Node 20+, Python 3.10+, ffmpeg and Google Chrome**. If Chrome isn't f
 brand.config.json        your name, watermark, palette, voice, caption style
 CLAUDE.md                the playbook Claude follows (onboarding + per-video loop)
 app/                     Remotion project
-  src/videos/demo/       working demo scene (copy it for each new video)
+  src/videos/office/     default template: modern office, acting characters, in-world screens
+  src/videos/demo/       original bridge demo scene
   scripts/               stills, render, events
 pipeline/                voice, captions, audio mix
 claude-animated-shorts/  the complete upstream skill (SKILL.md, templates, style bible, references)

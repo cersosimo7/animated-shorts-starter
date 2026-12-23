@@ -1,0 +1,232 @@
+1
+00:00:00,100 --> 00:00:01,278
+Our assistant can't book
+
+2
+00:00:01,288 --> 00:00:01,820
+travel
+
+3
+00:00:02,062 --> 00:00:03,207
+Or order catering
+
+4
+00:00:03,450 --> 00:00:04,583
+Or reserve rooms
+
+5
+00:00:04,825 --> 00:00:05,453
+So how do you
+
+6
+00:00:05,463 --> 00:00:06,333
+add real logic
+
+7
+00:00:06,575 --> 00:00:07,495
+You build a helper
+
+8
+00:00:07,675 --> 00:00:08,215
+and hand it to
+
+9
+00:00:08,225 --> 00:00:08,928
+the planner as a
+
+10
+00:00:08,938 --> 00:00:09,445
+tool
+
+11
+00:00:09,688 --> 00:00:10,708
+Here's the example
+
+12
+00:00:10,950 --> 00:00:12,545
+A project manager says
+
+13
+00:00:12,700 --> 00:00:13,240
+prep me for the
+
+14
+00:00:13,250 --> 00:00:14,233
+Lisbon offsite
+
+15
+00:00:14,475 --> 00:00:15,453
+The planner loads one
+
+16
+00:00:15,463 --> 00:00:16,020
+plan
+
+17
+00:00:16,275 --> 00:00:17,202
+and that plan calls
+
+18
+00:00:17,212 --> 00:00:18,033
+two helpers
+
+19
+00:00:18,275 --> 00:00:19,390
+Budget Desk scores the
+
+20
+00:00:19,400 --> 00:00:20,320
+cost risk
+
+21
+00:00:20,562 --> 00:00:21,740
+Schedule Desk lists the
+
+22
+00:00:21,750 --> 00:00:23,315
+open tasks and assigns
+
+23
+00:00:23,325 --> 00:00:23,870
+an owner
+
+24
+00:00:24,113 --> 00:00:25,290
+Both answers come back
+
+25
+00:00:25,300 --> 00:00:26,158
+as one brief
+
+26
+00:00:26,425 --> 00:00:27,290
+a high risk score
+
+27
+00:00:27,300 --> 00:00:28,207
+of ninety five
+
+28
+00:00:28,475 --> 00:00:29,090
+and the task that
+
+29
+00:00:29,100 --> 00:00:30,415
+still has no executive
+
+30
+00:00:30,425 --> 00:00:30,882
+owner
+
+31
+00:00:31,125 --> 00:00:32,895
+The planner only orchestrates
+
+32
+00:00:33,138 --> 00:00:34,040
+The rules live in
+
+33
+00:00:34,050 --> 00:00:34,795
+the helpers
+
+34
+00:00:35,038 --> 00:00:36,378
+So when Finance changes
+
+35
+00:00:36,388 --> 00:00:37,715
+how approvals work the
+
+36
+00:00:37,725 --> 00:00:39,020
+planner doesn't change
+
+37
+00:00:39,263 --> 00:00:40,265
+Three rules for good
+
+38
+00:00:40,275 --> 00:00:40,932
+helpers
+
+39
+00:00:41,175 --> 00:00:41,727
+Give each one a
+
+40
+00:00:41,737 --> 00:00:43,278
+single job and describe
+
+41
+00:00:43,288 --> 00:00:44,690
+it precisely because the
+
+42
+00:00:44,700 --> 00:00:45,653
+planner routes by the
+
+43
+00:00:45,663 --> 00:00:46,758
+description alone
+
+44
+00:00:47,000 --> 00:00:48,258
+Ask before you write
+
+45
+00:00:48,425 --> 00:00:49,790
+confirm every action that
+
+46
+00:00:49,800 --> 00:00:50,695
+changes data
+
+47
+00:00:50,938 --> 00:00:52,408
+And keep handoffs fast
+
+48
+00:00:52,438 --> 00:00:53,515
+because the planner times
+
+49
+00:00:53,525 --> 00:00:54,982
+out after ninety seconds
+
+50
+00:00:55,225 --> 00:00:56,508
+Then publish the plan
+
+51
+00:00:56,725 --> 00:00:57,403
+and your team adds
+
+52
+00:00:57,413 --> 00:00:58,253
+it from the catalog
+
+53
+00:00:58,263 --> 00:00:59,170
+with one toggle
+
+54
+00:00:59,413 --> 00:01:00,633
+Planners orchestrate
+
+55
+00:01:00,875 --> 00:01:02,045
+Helpers do the work
+
+56
+00:01:02,288 --> 00:01:03,028
+So which step of
+
+57
+00:01:03,038 --> 00:01:03,915
+your plans should become
+
+58
+00:01:03,925 --> 00:01:04,883
+a helper first
+

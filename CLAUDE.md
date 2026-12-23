@@ -21,7 +21,13 @@ Then write the answers into `brand.config.json`, set `"onboarded": true`, and co
 1. Ask the **topic** and the source material. If a web page blocks automated readers, ask the user to save it locally and read that; do not spoof headers.
 2. `cp -r projects/_template projects/<topic>`; draft `SCRIPT.md` (numbered lines). **Show the script and get approval.**
 3. Voice: `cd projects/<topic> && python ../../pipeline/make_voice.py`, convert mp3 -> `voice/voice.wav` with ffmpeg, then `python ../../pipeline/make_captions.py` (writes `captions.json` and `captions.srt`; copy `captions.json` to `app/src/videos/<video>/`).
-4. Create the video: copy `app/src/videos/demo` to `app/src/videos/<topic>`, edit `story.ts` (shots, cameras, which character does what at which time; times come from `voice/words.json`), register the composition in `app/src/Root.tsx`. Use the user's palette. Put their images in `app/public/<topic>/`.
+4. Create the video from the **Office** template (default look: modern office, characters that act, in-world screens). Any topic works: the template is only a neutral sample (a planner and two helpers).
+   - `cp -r app/src/videos/office app/src/videos/<topic>`; register a new `<Composition>` in `app/src/Root.tsx`; copy the project's `voice/words.json` and `captions.json` into the new folder.
+   - Re-map the story to the topic, keeping the same 9-beat rhythm: hook with three "can't/don't" boards, a problem, an example, two or three actors, a combined result, a rule or insight, three rules/tips, publish/CTA, closing question.
+   - In `story.ts` change the PHRASES in `T` (each must occur in the new script, `wt("phrase")` finds its voice timestamp), the panel list and cameras only if the beats differ.
+   - In `panels.ts` rewrite sign/screen TEXT (`ART`) for the topic; colors come from `brand.config.json` palette. In `cast.ts` rename the name tags (`TAGC`) and, if wanted, outfits (`SKILL_O`, `RENEW_O`, `ESC_O`, `CSM_O`).
+   - User screenshots/images go to `app/public/<topic>/image1..4.png` (change the path in `loadPanelImages`). Image crops in `story.ts` use `imgXY(px, py, ...)` coordinates: re-point them at the interesting region of each image.
+   - Other topic types (no software): swap the panel art for pictures/charts, keep the choreography (walk, carry, point, tap, cheer) in `coworkCast` in `cast.ts`.
 5. Check with stills first: `cd app && node scripts/stills.mjs <CompId> out/a_ 40,200,600 0.5`, look at them, fix, repeat. Then a full render: `node scripts/render.mjs <CompId> out/silent.mp4`.
 6. Audio: `node scripts/events.mjs src/videos/<topic>/story.ts ../projects/<topic>/events.json`, then `python ../../pipeline/make_audio.py` (in the project folder), then mux with ffmpeg (`-af loudnorm=I=-14:TP=-1.5:LRA=11`, tv-range bt709, yuv420p).
 7. QA before delivering: contact sheet of frames from the FINAL mp4, loudness about -14 LUFS, no frozen or black frames, captions never covering faces or key content.

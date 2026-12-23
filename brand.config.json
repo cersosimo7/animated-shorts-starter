@@ -12,9 +12,16 @@
     "strokeColor": "#241726"
   },
   "palette": {
-    "primary": "#1b6ef3",
-    "accent": "#ff9d00",
-    "ink": "#241726"
+    "navy": "#0b2a55",
+    "blue": "#1b6ef3",
+    "sky": "#4aa3ff",
+    "ice": "#e8f2ff",
+    "orange": "#ff9d2e",
+    "green": "#2e9e5b",
+    "pink": "#ff538a",
+    "purple": "#7f5aff",
+    "red": "#d6372f",
+    "yellow": "#ffd23f"
   },
   "voice": {
     "name": "en-US-AndrewNeural",
