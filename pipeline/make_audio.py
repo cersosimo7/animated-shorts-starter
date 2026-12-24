@@ -84,7 +84,7 @@ for p in ev["panels"]:
     pop(p["t"] + 0.02, g=0.42 if p["art"].startswith("g") else 0.5)
 for p in ev["panels"]:
     if p["art"] in ("risk", "owner", "same"): ding(p["t"] + 0.12, 0.2)
-ding(ev["panels"][-1]["t"] + 0.1, 0.3)
+if ev["panels"]: ding(ev["panels"][-1]["t"] + 0.1, 0.3)
 
 # ---------- mix ----------
 mix = voice * 1.0 + music + sfx

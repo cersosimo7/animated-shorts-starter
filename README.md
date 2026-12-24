@@ -18,6 +18,16 @@
 
 ---
 
+## 🎛️ Two engines, one workflow
+
+| | **Office template** (ours) | **claude-animation-skills** (bundled) |
+|---|---|---|
+| Best for | full 60 s explainers: acting characters, in-world screens, your screenshots | quick distinctive clips in 16 looks (PS2, Sims, Roblox, Vox, Kurzgesagt, Minecraft, graph, map route...) |
+| Output | video + voice + music + captions | silent clip, finished by `pipeline/finish.py` |
+| Brand | `brand.config.json` palette, watermark, voice | same, applied at the finish step |
+
+Claude asks for your topic, recommends a style, builds it, and runs everything through the same brand, captions, audio and QA steps.
+
 ## ✨ What you get
 
 | | |
@@ -64,8 +74,9 @@ app/                     Remotion project
   src/videos/office/     default template: modern office, acting characters, in-world screens
   src/videos/demo/       original bridge demo scene
   scripts/               stills, render, events
-pipeline/                voice, captions, audio mix
-claude-animated-shorts/  the complete upstream skill (SKILL.md, templates, style bible, references)
+pipeline/                voice, captions, audio mix; finish.py makes ANY silent clip post-ready
+claude-animated-shorts/  upstream 3D skill the Office engine grew from (SKILL.md, style bible, references)
+claude-animation-skills/ 16 quick styles (PS2, Sims, Roblox, Vox, Kurzgesagt, graph, map route...)
 projects/<topic>/        SCRIPT.md, voice, captions, audio
   assets/                YOUR images and logos (never committed)
 ```
@@ -88,5 +99,7 @@ topic + source ─▶ SCRIPT.md ─▶ voice + word timings ─▶ captions (.sr
 - Keep captions inside the safe area so platform buttons don't cover them (default: 330 px from the bottom).
 
 ## 🙏 Credits & license
+
+[claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) by Artem Novitckii (MIT) is bundled in [`claude-animation-skills/`](claude-animation-skills/).
 
 The complete upstream skill is bundled in [`claude-animated-shorts/`](claude-animated-shorts/) (from [mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) by Mr omi, MIT). See [`NOTICE.md`](NOTICE.md). Released under the [MIT License](LICENSE). Use your own stories, characters and voice: this repo ships the engine, not content.
