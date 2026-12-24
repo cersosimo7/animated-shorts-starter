@@ -42,7 +42,9 @@ if burn:
     mv = brand["captions"].get("finishMarginPx", 200)  # px from the bottom; keep clear of the clip's own labels
     vf.append(f"subtitles={srt}:force_style='FontName=Arial,Bold=1,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00382317,BorderStyle=1,Outline=1.2,Shadow=0,Alignment=2,MarginV={round(mv * 288 / 1920)}'")
     wm = brand["watermark"]["text"].replace("'", "").replace(":", " ")
-    if wm: vf.append(f"drawtext=text='{wm}':fontcolor=white@{brand['watermark']['opacity']}:fontsize=40:x=w-tw-64:y=74")
+    ttf = next((x for x in ("C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if os.path.exists(x)), None)
+    fontopt = f":fontfile='{ttf.replace(':', chr(92) + ':')}'" if ttf else ""
+    if wm: vf.append(f"drawtext=text='{wm}'{fontopt}:fontcolor=white@{brand['watermark']['opacity']}:fontsize=40:x=w-tw-64:y=74")
 vf.append("scale=in_range=pc:out_range=tv,format=yuv420p")
 run([FF, "-y", "-loglevel", "error", "-i", video, "-i", "audio/mix.wav", "-map", "0:v:0", "-map", "1:a:0", "-vf", ",".join(vf),
      "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
