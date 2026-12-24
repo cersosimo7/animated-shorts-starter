@@ -21,7 +21,7 @@ If the user is unsure, show them the style list in `claude-animation-skills/READ
 
 ## 2b. Using a claude-animation-skills style
 1. Do not run `install.sh` unless the user agrees (it symlinks skills into `~/.claude/skills`). Instead read `claude-animation-skills/skills/<style>/SKILL.md` and follow it from there, treating that folder as the skill's base directory.
-2. One-time setup per machine: `bash claude-animation-skills/kit/setup.sh` (Git Bash on Windows; needs real `ffmpeg` AND `ffprobe` on PATH, e.g. `winget install Gyan.FFmpeg` after asking the user; Node 18+, Python 3.9+). Verified on Windows: setup finishes; rendering needs ffprobe.
+2. One-time setup per machine: `bash claude-animation-skills/kit/setup.sh` (Git Bash on Windows; needs real `ffmpeg` AND `ffprobe` on PATH, e.g. `winget install Gyan.FFmpeg` after asking the user; Node 18+, Python 3.9+). Verified on Windows: setup finishes and `breakdown` renders once a full ffmpeg build (with ffprobe) is on PATH. If `winget` is missing, download https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip, unzip it outside cloud-synced folders and add its `bin` to PATH. Rendering one 3D clip takes about 1.5 min.
 3. These styles render a SILENT 1080x1920 mp4. To make it post-ready with OUR brand/voice/captions/music, write `projects/<topic>/SCRIPT.md` (numbered lines), put the video at `projects/<topic>/silent.mp4`, run `python pipeline/finish.py projects/<topic>` (add `--no-burn` if the style already has its own captions). It outputs `final.mp4` + `captions.srt` (voice from brand.config.json, burned captions, faint watermark, music, -14 LUFS).
 4. Pick colors/fonts from the user's brand where the style allows it; keep the style's own taste rules.
 

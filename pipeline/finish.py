@@ -39,7 +39,8 @@ vf = [f"tpad=stop_mode=clone:stop_duration={max(0, total - vid_len):.2f}"]
 if burn:
     srt = "captions.srt"
     col = brand["captions"]["highlightColor"].lstrip("#")
-    vf.append(f"subtitles={srt}:force_style='FontName=Arial,Bold=1,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H00382317,BorderStyle=1,Outline=3,Alignment=2,MarginV={int(brand['captions']['bottomPx'] / 1920 * 288)}'")
+    mv = brand["captions"].get("finishMarginPx", 200)  # px from the bottom; keep clear of the clip's own labels
+    vf.append(f"subtitles={srt}:force_style='FontName=Arial,Bold=1,FontSize=14,PrimaryColour=&H00FFFFFF,OutlineColour=&H00382317,BorderStyle=1,Outline=1.2,Shadow=0,Alignment=2,MarginV={round(mv * 288 / 1920)}'")
     wm = brand["watermark"]["text"].replace("'", "").replace(":", " ")
     if wm: vf.append(f"drawtext=text='{wm}':fontcolor=white@{brand['watermark']['opacity']}:fontsize=40:x=w-tw-64:y=74")
 vf.append("scale=in_range=pc:out_range=tv,format=yuv420p")

@@ -9,7 +9,8 @@
     "enabled": true,
     "bottomPx": 330,
     "highlightColor": "#ffd23f",
-    "strokeColor": "#241726"
+    "strokeColor": "#241726",
+    "finishMarginPx": 170
   },
   "palette": {
     "navy": "#0b2a55",

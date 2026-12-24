@@ -26,6 +26,10 @@
 | Output | video + voice + music + captions | silent clip, finished by `pipeline/finish.py` |
 | Brand | `brand.config.json` palette, watermark, voice | same, applied at the finish step |
 
+<img src="docs/breakdown-example.jpg" alt="Example: the breakdown style explaining app layers, finished with captions" width="260" align="right">
+
+Example: the `breakdown` style explaining the layers of a mobile app, finished with voice and captions by `finish.py`.
+
 Claude asks for your topic, recommends a style, builds it, and runs everything through the same brand, captions, audio and QA steps.
 
 ## ✨ What you get
