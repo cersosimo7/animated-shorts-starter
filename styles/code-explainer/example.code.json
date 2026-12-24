@@ -1,0 +1,17 @@
+{
+  "_comment": "Template spec: replace every text with the REAL examples from your source (never invent API fields or numbers). 'beat' = numbered line of SCRIPT.md.",
+  "accent": "#1B6EF3", "script": "SCRIPT.md", "words": "voice/words.json", "out": "silent.mp4", "hold": 2.5,
+  "scenes": [
+    {"type": "title", "beat": 1, "kicker": "Release notes", "text": "3 updates you should know", "sub": "source: your doc"},
+    {"type": "bars", "beat": 2, "kicker": "Update 1", "heading": "A limit goes up", "rows": [
+       {"label": "Before / after A", "from": 6, "to": 10, "unit": "MB"}, {"label": "Before / after B", "from": 12, "to": 25, "unit": "MB"}],
+     "chip": {"text": "enabled automatically", "kind": "ok"}},
+    {"type": "code", "beat": 3, "kicker": "Update 1", "heading": "Check it", "file": "Example.apex", "lines": ["Integer value = Limits.getLimitHeapSize();", "System.debug(value);"], "hl": [0], "chip": {"text": "what the line does"}},
+    {"type": "ui", "beat": 4, "kicker": "Setup", "heading": "Turn it on", "search": "Settings page", "result": "Settings page", "panel": "Settings page",
+     "rows": [{"kind": "toggle", "label": "Name of the setting"}], "click": 0, "chip": {"text": "when it applies", "kind": "warn"}},
+    {"type": "code", "beat": 5, "kicker": "Update 2", "heading": "Call the API", "file": "request.http", "lines": ["POST /path/to/endpoint", "Content-Type: application/json", "", "{}"],
+     "pill": {"text": "STATUS", "bg": "#e8890c"}, "listTitle": "THE RESPONSE REPORTS", "list": ["field one", "field two"]},
+    {"type": "table", "beat": 6, "kicker": "Update 3", "heading": "Which field to read", "cols": ["IF THE SOURCE IS", "CHECK FIELD"], "rows": [["Source A", "FIELD_A"], ["Source B", "FIELD_B"]]},
+    {"type": "outro", "beat": 7, "text": "Which one will you try first?", "pills": ["Update 1", "Update 2", "Update 3"]}
+  ]
+}

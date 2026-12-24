@@ -16,4 +16,10 @@ async def main():
     open("voice/voice.mp3", "wb").write(audio)
     json.dump(words, open("voice/words.json", "w"), indent=1)
     print(len(words), "words, last end", words[-1]["e"])
-asyncio.run(main())
+for _try in range(6):  # the free edge-tts service sometimes answers "No audio received"; retrying works
+    try:
+        asyncio.run(main()); break
+    except edge_tts.exceptions.NoAudioReceived:
+        print("no audio, retrying..."); import time; time.sleep(3)
+else:
+    raise SystemExit("voice generation failed after 6 tries")

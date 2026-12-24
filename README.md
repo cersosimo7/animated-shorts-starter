@@ -18,13 +18,15 @@
 
 ---
 
-## 🎛️ Two engines, one workflow
+## 🎛️ Three engines, one workflow
 
 | | **Office template** (ours) | **claude-animation-skills** (bundled) |
 |---|---|---|
 | Best for | full 60 s explainers: acting characters, in-world screens, your screenshots | quick distinctive clips in 16 looks (PS2, Sims, Roblox, Vox, Kurzgesagt, Minecraft, graph, map route...) |
 | Output | video + voice + music + captions | silent clip, finished by `pipeline/finish.py` |
 | Brand | `brand.config.json` palette, watermark, voice | same, applied at the finish step |
+
+**Plus `styles/code-explainer/`**, built for software knowledge: typed code, Setup-style UI with a clicking cursor, before/after bars and tables, all timed to the voice and fed with the real examples from your source doc.
 
 <img src="docs/breakdown-example.jpg" alt="Example: the breakdown style explaining app layers, finished with captions" width="260" align="right">
 

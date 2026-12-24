@@ -14,6 +14,7 @@ Ask the user for the topic, then recommend a style:
 | Need | Engine | Use |
 |---|---|---|
 | Full explainer (55-70 s) with characters that act, screens, screenshots, voice, music, captions | **Office template** (ours, `app/`) | section 2 below |
+| Software / dev explainer: code that types, Setup-style UI with a clicking cursor, before/after bars, tables of real examples from a doc or release note | **code-explainer** (ours, `styles/code-explainer/`) | section 2c below |
 | Story shorts in the 3D bridge-town look | `app/src/videos/demo` + `claude-animated-shorts/` | section 2 below |
 | Quick distinctive clip: PS2 / Sims / Roblox / Anthropic-style / Vox collage / low-poly / Minecraft / Kurzgesagt / stick-figure / map route / graph / phone breakdown ... | **claude-animation-skills** (bundled, `claude-animation-skills/skills/<style>/SKILL.md`) | section 2b below |
 
@@ -24,6 +25,14 @@ If the user is unsure, show them the style list in `claude-animation-skills/READ
 2. One-time setup per machine: `bash claude-animation-skills/kit/setup.sh` (Git Bash on Windows; needs real `ffmpeg` AND `ffprobe` on PATH, e.g. `winget install Gyan.FFmpeg` after asking the user; Node 18+, Python 3.9+). Verified on Windows: setup finishes and `breakdown` renders once a full ffmpeg build (with ffprobe) is on PATH. If `winget` is missing, download https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip, unzip it outside cloud-synced folders and add its `bin` to PATH. Rendering one 3D clip takes about 1.5 min.
 3. These styles render a SILENT 1080x1920 mp4. To make it post-ready with OUR brand/voice/captions/music, write `projects/<topic>/SCRIPT.md` (numbered lines), put the video at `projects/<topic>/silent.mp4`, run `python pipeline/finish.py projects/<topic>` (add `--no-burn` if the style already has its own captions). It outputs `final.mp4` + `captions.srt` (voice from brand.config.json, burned captions, faint watermark, music, -14 LUFS).
 4. Pick colors/fonts from the user's brand where the style allows it; keep the style's own taste rules.
+
+## 2c. code-explainer (best for software knowledge)
+Scenes: `title`, `bars` (before/after numbers), `code` (typed, highlighted, optional response list/pill/chip), `ui` (Setup-like page: search types, toggle or button gets clicked by a cursor), `table`, `outro`. Each scene is tied to a numbered line (`beat`) of SCRIPT.md, so it is timed to the voice automatically.
+1. Read the user's source (release note, docs page, Trailhead unit) and use ITS real examples: code, setup steps, tables, numbers. Never invent API fields or numbers; if the source gives none, use a list instead.
+2. Write `SCRIPT.md`, then `python pipeline/make_voice.py` (inside the project folder) so `voice/words.json` exists.
+3. Write `<name>.code.json` (see `styles/code-explainer/build.py` docstring and the example `styles/code-explainer/example.code.json`), check with `python styles/code-explainer/build.py <spec> --snap 3,11,20,...`, then render without `--snap`.
+4. `python pipeline/finish.py projects/<name>` adds music, captions, watermark and loudness. Needs ffmpeg + ffprobe on PATH and `bash claude-animation-skills/kit/setup.sh` once.
+5. Keep the bottom 400 px free: captions live there.
 
 ## 1. First run: onboarding (when `brand.config.json` has `"onboarded": false`)
 Do not render anything yet. Greet the user and ask, one short group of questions at a time:
