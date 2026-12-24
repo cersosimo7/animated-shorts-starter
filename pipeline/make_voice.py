@@ -2,7 +2,7 @@
 Reads SCRIPT.md numbered lines ("1. text"), voice from ../../brand.config.json. Writes voice/voice.mp3 + voice/words.json (word timings)."""
 import asyncio, json, os, re
 import edge_tts
-cfg = json.load(open("../../brand.config.json"))["voice"]
+cfg = json.load(open(os.environ.get("BRAND_CONFIG", "../../brand.config.json"), encoding="utf-8"))["voice"]
 VOICE, RATE = cfg["name"], cfg["rate"]
 text = " ".join(l.split(". ", 1)[1] for l in open("SCRIPT.md", encoding="utf-8").read().splitlines() if re.match(r"^\d+\. ", l))
 os.makedirs("voice", exist_ok=True)

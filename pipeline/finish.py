@@ -10,7 +10,7 @@ root = os.path.dirname(here)
 args = sys.argv[1:]
 proj = os.path.abspath(args[0]); burn = "--no-burn" not in args
 video = os.path.join(proj, args[args.index("--video") + 1] if "--video" in args else "silent.mp4")
-brand = json.load(open(os.path.join(root, "brand.config.json"), encoding="utf-8"))
+brand = json.load(open(os.environ.get("BRAND_CONFIG", os.path.join(root, "brand.config.json")), encoding="utf-8"))  # BRAND_CONFIG lets a private brand live outside the repo
 
 def ffmpeg():
     p = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
